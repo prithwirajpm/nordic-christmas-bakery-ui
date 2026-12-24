@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "DM Serif Display", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+
+  --color-snow: #F6F7F8;
+  --color-cranberry: #C81E2B;
+  --color-cranberry-dark: #A81622;
+  --color-pine: #1B4D3E;
+  --color-pine-soft: #ECF4F1;
+  --color-ink: #18181B;
+  --color-muted: #6B7280;
+}
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #F6F7F8;
+  color: #18181B;
+  font-family: var(--font-sans);
+}
+
+body {
+  margin: 0;
+  overflow-x: clip;
+  background-color: #F6F7F8;
+}
+
+/* Crisp delicate snowflake dot backdrop pattern for Nordic red banners */
+.nordic-pattern {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* Subtle clean scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F1F2F4;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #C8CACC;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #C81E2B;
+}
