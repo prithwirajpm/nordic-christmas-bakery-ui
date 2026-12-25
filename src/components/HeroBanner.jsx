@@ -5,51 +5,29 @@ export default function HeroBanner({ onQuickAdd, onJumpToCategory }) {
   return (
     <section id="top" className="mx-auto max-w-7xl px-4 pt-6 pb-4 sm:px-6 sm:pt-8 lg:px-8">
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
-        {/* Main Bold Cranberry Hero Card with Full-Bleed Cake Photo */}
-        <div className="relative flex flex-col justify-between overflow-hidden rounded-3xl bg-[#C81E2B] text-white shadow-[0_18px_40px_rgba(200,30,43,0.18)] lg:col-span-8">
-          {/* Mobile Full-Width 16:9 Cake Photo */}
-          <div className="relative aspect-[16/9] w-full overflow-hidden md:hidden">
-            <img
-              src="/images/hero-plum-cake.png"
-              alt="Starlight glazed Christmas plum cake topped with roasted cashews and cherries"
-              className="h-full w-full object-cover object-[70%_center]"
-            />
-          </div>
-
-          {/* Desktop Full-Bleed Background Cake Photo */}
-          <img
-            src="/images/hero-plum-cake.png"
-            alt="Starlight glazed Christmas plum cake topped with roasted cashews and cherries"
-            className="hidden h-full w-full object-cover object-[78%_center] md:absolute md:inset-0 md:block"
-          />
-
-          {/* Smooth Cranberry Gradient Scrim (Desktop) keeping text ultra-crisp & cake fully visible */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none hidden md:absolute md:inset-0 md:block md:bg-[linear-gradient(90deg,#C81E2B_0%,#C81E2B_38%,rgba(200,30,43,0.88)_50%,rgba(200,30,43,0.22)_68%,rgba(200,30,43,0)_84%)]"
-          />
-
-          {/* Hero Copy Content */}
-          <div className="relative z-10 flex h-full flex-col justify-between p-7 sm:p-10 md:max-w-[58%] lg:p-11">
+        {/* Main Bold Cranberry Hero Card — Clean Solid Split (No Transparency Overlay) */}
+        <div className="grid grid-cols-1 overflow-hidden rounded-3xl bg-[#C81E2B] text-white shadow-[0_18px_40px_rgba(200,30,43,0.18)] md:grid-cols-12 lg:col-span-8">
+          {/* Left Solid Cranberry Copy Panel */}
+          <div className="nordic-pattern order-2 flex flex-col justify-between bg-[#C81E2B] p-7 sm:p-9 md:order-1 md:col-span-6 lg:p-10">
             <div>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-white/18 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.16em] text-white backdrop-blur-xs">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-white/18 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.16em] text-white">
                 Christmas 2026 Collection
               </span>
 
-              <h1 className="mt-5 font-serif text-4xl leading-[1.06] tracking-tight text-white sm:text-5xl">
+              <h1 className="mt-5 font-serif text-4xl leading-[1.06] tracking-tight text-white sm:text-[2.75rem]">
                 Freshly Baked Nordic-Style Christmas Plum Cakes
               </h1>
 
-              <p className="mt-4 max-w-md text-sm leading-relaxed text-white/90 sm:text-base">
+              <p className="mt-4 text-sm leading-relaxed text-white/90">
                 Slow-soaked dry fruits, butter-roasted nuts, and pure Ceylon spices—packed in crisp
                 ribbon gift boxes and dispatched fresh for your holiday table.
               </p>
             </div>
 
-            <div className="mt-7 flex flex-wrap items-center gap-3">
+            <div className="mt-7 flex flex-wrap items-center gap-2.5">
               <a
                 href="#shop"
-                className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-bold text-[#C81E2B] shadow-md transition hover:bg-zinc-100"
+                className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-bold text-[#C81E2B] shadow-md transition hover:bg-zinc-100"
               >
                 <span>Shop Cakes</span>
                 <ArrowRight className="h-4 w-4" />
@@ -58,28 +36,37 @@ export default function HeroBanner({ onQuickAdd, onJumpToCategory }) {
               <button
                 type="button"
                 onClick={() => onJumpToCategory('hamper')}
-                className="inline-flex items-center gap-2 rounded-full border border-white/45 bg-white/12 px-5 py-3 text-sm font-semibold text-white backdrop-blur-xs transition hover:bg-white/22"
+                className="inline-flex items-center gap-2 rounded-full border border-white/45 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-white/15"
               >
                 <Gift className="h-4 w-4" />
-                <span>View Gift Hampers</span>
+                <span>Hampers</span>
               </button>
             </div>
 
             {/* Inline Crisp Metric Row */}
-            <div className="mt-8 grid max-w-sm grid-cols-3 gap-4 border-t border-white/25 pt-5">
+            <div className="mt-8 grid grid-cols-3 gap-3 border-t border-white/25 pt-5">
               <div>
                 <span className="block text-xl font-extrabold text-white">90+</span>
                 <span className="text-[11px] font-medium text-white/85">Days Soaked</span>
               </div>
               <div>
                 <span className="block text-xl font-extrabold text-white">0%</span>
-                <span className="text-[11px] font-medium text-white/85">Artificial Essence</span>
+                <span className="text-[11px] font-medium text-white/85">Essence</span>
               </div>
               <div>
                 <span className="block text-xl font-extrabold text-white">4.9★</span>
                 <span className="text-[11px] font-medium text-white/85">Happy Homes</span>
               </div>
             </div>
+          </div>
+
+          {/* Right Pure Solid Edge-to-Edge Cake Photo (Zero Overlay) */}
+          <div className="order-1 aspect-[16/9] w-full overflow-hidden bg-white md:order-2 md:col-span-6 md:aspect-auto md:h-full">
+            <img
+              src="/images/hero-plum-cake.png"
+              alt="Starlight glazed Christmas plum cake topped with roasted cashews and cherries"
+              className="h-full w-full object-cover object-[76%_center]"
+            />
           </div>
         </div>
 
