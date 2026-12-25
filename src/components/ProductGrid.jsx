@@ -1,22 +1,12 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { CakeSlice, Sparkles, Leaf, Flame, Gift, Package, Check, Plus } from 'lucide-react';
+import { Check, Plus } from 'lucide-react';
 import { CATEGORIES, PRODUCTS, formatINR } from '../data/bakeryData';
-
-const ICON_MAP = {
-  cake: CakeSlice,
-  sparkles: Sparkles,
-  leaf: Leaf,
-  flame: Flame,
-  gift: Gift,
-  package: Package,
-};
 
 function ProductCard({ product, onAdd }) {
   const [weight, setWeight] = useState('500g');
   const [justAdded, setJustAdded] = useState(false);
 
-  const Icon = ICON_MAP[product.iconName] || CakeSlice;
   const price = product.prices[weight];
 
   const handleAdd = () => {
@@ -31,44 +21,44 @@ function ProductCard({ product, onAdd }) {
       initial={{ opacity: 0, y: 14 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.3 }}
-      className="flex h-full flex-col overflow-hidden rounded-3xl border border-zinc-200 bg-white shadow-[0_2px_10px_rgba(0,0,0,0.03)] transition hover:border-zinc-300 hover:shadow-[0_14px_30px_rgba(24,24,27,0.07)]"
+      className="group flex h-full flex-col overflow-hidden rounded-3xl border border-zinc-200 bg-white shadow-[0_2px_10px_rgba(0,0,0,0.03)] transition hover:border-zinc-300 hover:shadow-[0_14px_30px_rgba(24,24,27,0.07)]"
     >
-      {/* Crisp Nordic Typographic Product Header (no fake CSS illustrations) */}
-      <div className={`relative flex flex-col justify-between p-5 ${product.surfaceTone}`}>
-        <div className="flex items-center justify-between gap-2">
-          <span
-            className={`inline-flex items-center rounded-full px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider ${
-              product.badgeTone === 'pine'
-                ? 'bg-[#1B4D3E] text-white'
-                : 'bg-[#C81E2B] text-white'
-            }`}
-          >
-            {product.badge}
-          </span>
-          <span className="font-mono text-[11px] font-bold tracking-widest text-zinc-500">
-            {product.sku}
-          </span>
-        </div>
-
-        <div className="mt-6 flex items-end justify-between">
-          <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white shadow-xs">
-            <Icon className={`h-6 w-6 ${product.accentText}`} />
-          </div>
-          <div className="text-right">
-            <span className="block text-[10px] font-semibold uppercase tracking-wider text-zinc-500">
-              {weight} Loaf
-            </span>
-            <span className="font-serif text-3xl leading-none text-zinc-900">
-              {formatINR(price)}
-            </span>
-          </div>
-        </div>
+      {/* Product Photo Header */}
+      <div className={`relative aspect-[4/3] w-full overflow-hidden ${product.surfaceTone}`}>
+        <img
+          src={product.image}
+          alt={product.name}
+          loading="lazy"
+          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+        />
+        <span
+          className={`absolute left-3.5 top-3.5 inline-flex items-center rounded-full px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider shadow-sm ${
+            product.badgeTone === 'pine'
+              ? 'bg-[#1B4D3E] text-white'
+              : 'bg-[#C81E2B] text-white'
+          }`}
+        >
+          {product.badge}
+        </span>
+        <span className="absolute right-3.5 top-3.5 rounded-full bg-white/90 px-2.5 py-1 font-mono text-[10px] font-bold tracking-widest text-zinc-700 shadow-xs backdrop-blur-xs">
+          {product.sku}
+        </span>
       </div>
 
       {/* Product Body */}
       <div className="flex flex-1 flex-col p-5">
-        <h3 className="font-serif text-xl text-zinc-900">{product.name}</h3>
-        <p className="mt-1.5 flex-1 text-xs leading-relaxed text-zinc-500 sm:text-sm">
+        <div className="flex items-start justify-between gap-3">
+          <h3 className="font-serif text-xl leading-snug text-zinc-900">{product.name}</h3>
+          <div className="shrink-0 text-right">
+            <span className="font-serif text-2xl leading-none text-zinc-900">
+              {formatINR(price)}
+            </span>
+            <span className="mt-0.5 block text-[10px] font-semibold uppercase tracking-wider text-zinc-400">
+              {weight}
+            </span>
+          </div>
+        </div>
+        <p className="mt-2 flex-1 text-xs leading-relaxed text-zinc-500 sm:text-sm">
           {product.tagline}
         </p>
 

@@ -130,8 +130,13 @@ export default function CartDrawer({
                     {enrichedItems.map((entry) => (
                       <div
                         key={`${entry.productId}-${entry.weight}`}
-                        className="flex items-start justify-between gap-3 rounded-2xl border border-zinc-200 bg-zinc-50/70 p-3.5"
+                        className="flex items-start gap-3 rounded-2xl border border-zinc-200 bg-zinc-50/70 p-3"
                       >
+                        <img
+                          src={entry.product.image}
+                          alt={entry.product.name}
+                          className="h-14 w-14 shrink-0 rounded-xl border border-zinc-200 object-cover"
+                        />
                         <div className="min-w-0 flex-1">
                           <h3 className="truncate text-sm font-bold text-zinc-900">
                             {entry.product.name}
